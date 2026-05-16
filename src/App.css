@@ -1,0 +1,690 @@
+:root{
+  --bg-primary:#050816;
+  --bg-secondary:#0b1220;
+
+  --card-bg:#111827;
+  --card-border:rgba(255,255,255,0.06);
+
+  --text:#ffffff;
+  --text-soft:#bfc8e2;
+
+  --purple:#7c3aed;
+  --blue:#22d3ee;
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+
+  -webkit-tap-highlight-color:transparent;
+
+  -webkit-overflow-scrolling:touch;
+}
+
+html,
+body,
+#root{
+  width:100%;
+  min-height:100%;
+
+  font-family:'Segoe UI',sans-serif;
+
+  background:var(--bg-primary);
+
+  color:white;
+}
+
+/* =========================================================
+   SCROLL FIX
+========================================================= */
+
+html{
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  scroll-behavior:smooth;
+}
+
+body{
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  background:
+    linear-gradient(
+      180deg,
+      #050816,
+      #091120
+    );
+
+  text-rendering:optimizeSpeed;
+
+  -webkit-font-smoothing:antialiased;
+
+  touch-action:auto;
+}
+
+/* =========================================================
+   MEDIA
+========================================================= */
+
+img{
+  max-width:100%;
+
+  display:block;
+
+  image-rendering:auto;
+}
+
+button,
+input{
+  font-family:inherit;
+}
+
+/* =========================================================
+   MAIN WRAPPER
+========================================================= */
+
+.main-wrapper{
+  min-height:100vh;
+
+  padding:
+    max(14px, env(safe-area-inset-top))
+    12px
+    180px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.top-header{
+  width:100%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  position:sticky;
+
+  top:0;
+
+  z-index:999;
+
+  padding:14px 18px;
+
+  margin-bottom:22px;
+
+  border-radius:18px;
+
+  background:var(--card-bg);
+
+  border:
+    1px solid var(--card-border);
+
+  box-shadow:
+    0 2px 10px rgba(0,0,0,0.22);
+}
+
+.header-left,
+.header-right{
+  position:absolute;
+
+  top:50%;
+
+  transform:translateY(-50%);
+}
+
+.header-left{
+  left:14px;
+}
+
+.header-right{
+  right:14px;
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.title{
+  width:100%;
+
+  text-align:center;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+
+  padding:0 60px;
+
+  font-size:clamp(1rem,4vw,2rem);
+
+  font-weight:800;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #22d3ee
+    );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* =========================================================
+   USER BUTTON
+========================================================= */
+
+.user-icon-btn{
+  width:44px;
+  height:44px;
+
+  border-radius:50%;
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  background:#182235;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+
+  flex-shrink:0;
+}
+
+.user-icon-btn:active{
+  opacity:0.75;
+}
+
+.user-icon-img{
+  width:100%;
+  height:100%;
+
+  border-radius:50%;
+}
+
+/* =========================================================
+   DROPDOWN
+========================================================= */
+
+.user-dropdown{
+  position:absolute;
+
+  top:60px;
+  right:0;
+
+  width:250px;
+
+  padding:16px;
+
+  border-radius:18px;
+
+  background:#111827;
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+
+  box-shadow:
+    0 2px 12px rgba(0,0,0,0.25);
+}
+
+.user-dropdown-item{
+  color:var(--text-soft);
+
+  font-size:0.9rem;
+
+  line-height:1.5;
+}
+
+.user-dropdown-item strong{
+  display:block;
+
+  margin-top:6px;
+
+  color:white;
+
+  word-break:break-word;
+}
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.logout-btn{
+  margin-top:14px;
+
+  width:100%;
+
+  border:none;
+
+  padding:12px;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--purple),
+      var(--blue)
+    );
+
+  color:white;
+
+  font-weight:700;
+
+  cursor:pointer;
+}
+
+.logout-btn:active{
+  opacity:0.75;
+}
+
+/* =========================================================
+   TAB BAR
+========================================================= */
+
+.tab-bar{
+  width:fit-content;
+
+  margin:
+    0 auto 22px;
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  padding:8px;
+
+  border-radius:999px;
+
+  background:var(--card-bg);
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+
+  overflow-x:auto;
+}
+
+.tab-bar button{
+  border:none;
+
+  padding:12px 18px;
+
+  border-radius:999px;
+
+  background:transparent;
+
+  color:#dbe4ff;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  white-space:nowrap;
+}
+
+.tab-bar button.active{
+  background:
+    linear-gradient(
+      135deg,
+      var(--purple),
+      var(--blue)
+    );
+
+  color:white;
+}
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+
+.loading-screen{
+  width:100%;
+
+  min-height:300px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:40px 20px;
+
+  font-size:1rem;
+  font-weight:600;
+
+  color:#bfc8e2;
+
+  text-align:center;
+}
+
+/* =========================================================
+   MORE SONGS SECTION
+========================================================= */
+
+.more-songs-wrap{
+  width:100%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  gap:14px;
+
+  padding:28px 16px;
+
+  margin:20px 0;
+}
+
+.search-note{
+  color:#bfc8e2;
+
+  font-size:0.95rem;
+  font-weight:600;
+
+  text-align:center;
+}
+
+.more-songs-btn{
+  border:none;
+
+  padding:12px 24px;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--purple),
+      var(--blue)
+    );
+
+  color:white;
+
+  font-size:0.92rem;
+  font-weight:700;
+
+  cursor:pointer;
+}
+
+.more-songs-btn:active{
+  opacity:0.75;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast-notification{
+  position:fixed;
+
+  bottom:100px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  padding:12px 22px;
+
+  border-radius:16px;
+
+  background:#7c3aed;
+
+  color:white;
+
+  font-size:0.9rem;
+  font-weight:700;
+
+  z-index:10000;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.confirm-modal-backdrop{
+  position:fixed;
+
+  inset:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:rgba(0,0,0,0.7);
+
+  z-index:9999;
+
+  padding:18px;
+}
+
+.confirm-modal{
+  width:100%;
+  max-width:420px;
+
+  padding:22px;
+
+  border-radius:20px;
+
+  background:#111827;
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+}
+
+.confirm-modal h3{
+  color:white;
+
+  font-size:1.25rem;
+  font-weight:800;
+
+  margin-bottom:10px;
+}
+
+.confirm-modal p{
+  color:#bfc8e2;
+
+  font-size:0.95rem;
+
+  line-height:1.6;
+
+  margin-bottom:18px;
+}
+
+.confirm-modal-actions{
+  display:flex;
+
+  gap:10px;
+}
+
+.cancel-btn,
+.confirm-btn{
+  flex:1;
+
+  border:none;
+
+  padding:12px;
+
+  border-radius:14px;
+
+  font-size:0.95rem;
+  font-weight:700;
+
+  cursor:pointer;
+}
+
+.cancel-btn{
+  background:#1e293b;
+
+  color:white;
+}
+
+.confirm-btn{
+  background:
+    linear-gradient(
+      135deg,
+      var(--purple),
+      var(--blue)
+    );
+
+  color:white;
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.playlist-name-input{
+  width:100%;
+
+  border:none;
+  outline:none;
+
+  padding:14px;
+
+  border-radius:14px;
+
+  background:#182235;
+
+  color:white;
+
+  font-size:0.95rem;
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+
+  margin-bottom:18px;
+}
+
+.playlist-name-input::placeholder{
+  color:#9fb0d1;
+}
+
+/* =========================================================
+   PLAYLIST SELECT
+========================================================= */
+
+.select-playlist-note{
+  color:#bfc8e2;
+
+  font-size:0.95rem;
+
+  margin-bottom:14px;
+
+  display:block;
+}
+
+.playlist-select-list{
+  max-height:260px;
+
+  overflow-y:auto;
+
+  margin-bottom:18px;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+}
+
+.playlist-select-item{
+  width:100%;
+
+  border:none;
+
+  padding:13px 14px;
+
+  border-radius:14px;
+
+  background:#182235;
+
+  color:white;
+
+  font-size:0.92rem;
+  font-weight:700;
+
+  cursor:pointer;
+
+  text-align:left;
+}
+
+.playlist-select-item:active{
+  opacity:0.75;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width:768px){
+
+  .main-wrapper{
+    padding:
+      max(12px, env(safe-area-inset-top))
+      10px
+      200px;
+  }
+
+  .tab-bar{
+    width:100%;
+
+    justify-content:flex-start;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width:560px){
+
+  .top-header{
+    padding:12px;
+  }
+
+  .title{
+    padding:0 50px;
+
+    font-size:1rem;
+  }
+
+  .tab-bar{
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:8px;
+
+    border-radius:18px;
+  }
+
+  .tab-bar button{
+    width:100%;
+
+    padding:10px 8px;
+
+    font-size:0.82rem;
+  }
+
+  .more-songs-btn{
+    width:100%;
+  }
+
+  .confirm-modal{
+    padding:18px;
+
+    border-radius:18px;
+  }
+}

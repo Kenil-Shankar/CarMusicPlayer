@@ -1,0 +1,323 @@
+.search-bar-wrapper{
+  width:min(100%,900px);
+
+  margin:0 auto 22px;
+
+  position:relative;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.search-bar{
+  width:100%;
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  padding:10px;
+
+  border-radius:18px;
+
+  background:#111827;
+
+  border:
+    1px solid rgba(255,255,255,0.05);
+
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.18);
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.search-bar input{
+  flex:1;
+
+  min-width:0;
+
+  border:none;
+  outline:none;
+
+  background:transparent;
+
+  color:white;
+
+  padding:12px 14px;
+
+  font-size:0.95rem;
+  font-weight:600;
+}
+
+.search-bar input::placeholder{
+  color:#9fb0d1;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.search-bar button{
+  border:none;
+
+  min-width:100px;
+
+  padding:12px 18px;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:0.88rem;
+  font-weight:700;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #22d3ee
+    );
+}
+
+.search-bar button:active{
+  opacity:0.75;
+}
+
+/* =========================
+   DROPDOWN
+========================= */
+
+.search-history-dropdown{
+  position:absolute;
+
+  top:calc(100% + 8px);
+  left:0;
+  right:0;
+
+  overflow:hidden;
+
+  border-radius:16px;
+
+  background:#111827;
+
+  border:
+    1px solid rgba(255,255,255,0.05);
+
+  box-shadow:
+    0 2px 10px rgba(0,0,0,0.20);
+
+  z-index:999;
+}
+
+/* =========================
+   HISTORY ITEM
+========================= */
+
+.history-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:10px;
+
+  padding:12px 14px;
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.04);
+}
+
+.history-item:last-child{
+  border-bottom:none;
+}
+
+/* =========================
+   LEFT SIDE
+========================= */
+
+.history-text{
+  flex:1;
+
+  min-width:0;
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  cursor:pointer;
+}
+
+.history-icon{
+  color:#22d3ee;
+
+  font-size:0.9rem;
+
+  flex-shrink:0;
+}
+
+.history-query{
+  color:white;
+
+  font-size:0.88rem;
+  font-weight:600;
+
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* =========================
+   DELETE BTN
+========================= */
+
+.history-delete-btn{
+  border:none;
+
+  width:32px;
+  height:32px;
+
+  border-radius:10px;
+
+  cursor:pointer;
+
+  background:#182235;
+
+  color:#ff7aa8;
+}
+
+.history-delete-btn:active{
+  opacity:0.7;
+}
+
+/* =========================
+   CLEAR
+========================= */
+
+.history-clear{
+  padding:8px;
+}
+
+.clear-all-btn{
+  width:100%;
+
+  border:none;
+
+  padding:12px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:0.84rem;
+  font-weight:700;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #22d3ee
+    );
+}
+
+.clear-all-btn:active{
+  opacity:0.75;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+.search-loading-spinner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin:24px 0;
+}
+
+.spinner{
+  width:34px;
+  height:34px;
+
+  border-radius:50%;
+
+  border:
+    3px solid rgba(255,255,255,0.08);
+
+  border-top:
+    3px solid #22d3ee;
+
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width:768px){
+
+  .search-bar{
+    padding:8px;
+  }
+
+  .search-bar input{
+    padding:10px 12px;
+  }
+
+  .search-bar button{
+    min-width:90px;
+
+    padding:11px 16px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:560px){
+
+  .search-bar{
+    flex-direction:column;
+
+    align-items:stretch;
+
+    gap:8px;
+
+    border-radius:16px;
+  }
+
+  .search-bar button{
+    width:100%;
+  }
+
+  .search-history-dropdown{
+    border-radius:14px;
+  }
+
+  .history-item{
+    padding:10px 12px;
+  }
+
+  .history-query{
+    font-size:0.84rem;
+  }
+}
